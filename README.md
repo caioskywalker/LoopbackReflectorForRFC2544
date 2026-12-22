@@ -1,3 +1,38 @@
+#TESTE RFC 2544 EM LOOPBACK COM O VIAVI T-BERD/MTS-5800
+
+A RFC 2544 define uma metodologia para avaliar o desempenho de equipamentos de rede. Embora tenha sido criada para laboratório, é amplamente usada na ativação de circuitos Ethernet e IP.
+
+
+#COMO FUNCIONA O LOOPBACK:
+
+O testador gera o tráfego em uma ponta do circuito. Na outra, um segundo testador ou um refletor compatível devolve os pacotes. Em um teste de camada 3, o refletor inverte os endereços MAC e IP de origem e destino.
+Com um único ponto de medição, o testador compara o que enviou com o que recebeu.
+
+
+#O QUE É MEDIDO
+• Vazão: maior taxa transmitida sem perda de quadros
+• Latência: tempo de ida e volta, no caso do loopback
+• Perda de quadros: percentual perdido em cada carga
+• Back-to-back: maior rajada suportada sem perda
+
+Na medição de perda, o teste parte da carga máxima e a reduz em etapas, até obter duas medições consecutivas sem perda.
+
+
+#PARÂMETROS QUE DEFINEM O RESULTADO
+
+• Banda máxima: deve corresponder à taxa contratada, observando se ela é expressa em L1, L2 ou L3
+• Tamanho do quadro: quadros menores exigem mais pacotes por segundo
+• Tolerância de perda: a RFC define vazão com perda zero
+• Duração: a RFC recomenda ao menos 60 segundos para a medição final de vazão
+• J-QuickCheck: a verificação prévia pode ajustar a banda máxima, que deve ser conferida antes do início
+
+
+#LIMITAÇÕES DO LOOPBACK
+
+O resultado reflete a soma dos dois sentidos. Não é possível identificar em qual deles ocorreu a perda, e em circuitos assimétricos a vazão é limitada pelo sentido de menor capacidade.
+O refletor também faz parte da medição. Se ele descartar pacotes, a perda será atribuída ao circuito. Por isso, deve ser validado em conexão direta com o testador.
+O teste ocupa a banda do circuito e deve ser feito sem tráfego de produção. A RFC 6815 desaconselha seu uso em redes em operação. Para ativar serviços com múltiplas classes de tráfego, a ITU-T Y.1564 é mais indicada.
+
 # Refletor L3 em Windows para testes RFC 2544: avaliação de um adaptador USB Gigabit
 
 Refletor L3 em Python para uso como ponta remota em testes RFC 2544 com o Viavi T-BERD/MTS-5800, e avaliação do seu desempenho a 100 Mbps com um adaptador USB Gigabit de uso comum.
@@ -169,6 +204,8 @@ Restrições: somente IPv4, sem tag VLAN e sem suporte ao comando automático de
 - Correlacionar os descartes da segunda interface com o relatório do Viavi.
 - Repetir os testes com uma versão atual do driver.
 - Executar medições de 30 segundos, com repetição em cada condição.
+
+
 
 ---
 
